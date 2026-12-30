@@ -1,26 +1,17 @@
-# Angeline Office static site
+# Angeline Office
 
-This is a single-page static rebuild for Angeline Office. It is designed to run on GitHub Pages or any static host.
+[angelineoffice.com](https://angelineoffice.com/) is a static GitHub Pages site. The published files live at the root of the main branch. Preserve the CNAME file. No build step is required.
 
-## Files
+## Contact
 
-- `index.html` - one-page lead generation site and Formspree-compatible intake form
-- `styles.css` - Angeline Office brand system and responsive layout
-- `script.js` - copyright year and post-submit success anchor handling
-- `assets/angeline-office-logo.jpeg` - Angeline Office circular seal logo
+All booking links go to Drew’s [30-minute phone event](https://calendly.com/drewcleaver/phone-chat). Calendly handles availability, details and confirmation. Schedule an extra half hour personally when appropriate.
 
-## Replace before launch
+Email Drew opens the visitor’s email application with drew@drewcleaver.com and the subject “[Angeline Office] Inquiry”. The visitor sends the message. The address is visible and copyable for webmail users. The site collects no form data and displays no receipt. Both links work without JavaScript. The script adds copying, an email fallback and legacy fragment navigation.
 
-1. Replace the Formspree placeholder action in `index.html`:
+## Updating the page
 
-```html
-action="https://formspree.io/f/REPLACE_WITH_FORM_ID"
-```
+Serve the directory locally with `python3 -m http.server` and check the homepage at 320, 390, 768 and 1440 CSS pixels. Check the booking destination, email recipient and subject, copy fallback, focus order, zoom and images. Confirm that #received never displays a receipt. Refresh the version strings on styles.css and script.js when changing them.
 
-2. Confirm the visible email address in the footer:
+Keep the Hanken Grotesk font with its SIL Open Font License in assets. The local portrait and site seal support offline rendering. The 1200 × 630 image is the social sharing card.
 
-```html
-drew@angelineoffice.com
-```
-
-The form redirects to `https://angelineoffice.com/#received` so the inline success message appears after a completed Formspree submission.
+After a release, check the GitHub Pages build, the root domain, the metadata and asset responses. To roll back, revert the release commit and let Pages redeploy.
